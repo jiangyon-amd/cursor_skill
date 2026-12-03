@@ -53,6 +53,11 @@ The preferred end state is:
    and re-sorting turns a ten-line diff into thousands.
 5. **Do not tick the legal checkboxes yourself.** They gate the merge, and the
    author or owner ticks them after the real review.
+6. **Never rename the intake issue once the branch exists.** Renaming re-runs
+   the branch generator, which rewrites the post back to the template: body
+   gone, images gone, thumbnail field emptied, word list reverted. Change the
+   title in the post's front matter, its `h1` and the PR title, and leave the
+   issue alone.
 
 ## Instructions
 
@@ -242,6 +247,7 @@ date earlier than the release it describes.
 | `Markdown Lint` fails with a table-style rule | `\|---\|---\|` delimiter rows | Rewrite as `\| --- \| --- \|`, both sides spaced |
 | Rendered preview shows broken images | Thumbnail name in the front matter does not match the file, or the placeholder README is still there | Match the names, delete the placeholder |
 | Legal check fails | Checkboxes unticked | Correct until the review is done; leave them |
+| Post reverts to the template, images vanish | The intake issue was renamed, re-running the branch generator | Restore the body, images and word list from your local branch; keep the regenerated front matter but put the thumbnail name back |
 | `git clone` over SSH is refused | SSH not authorized for this repository | Clone over HTTPS with the gh credential helper |
 | `fetch origin <branch>` says "not a commit" | Shallow single-branch clone | Widen `remote.origin.fetch`, then fetch the branch explicitly |
 | Reviewer sees internal notes in the Word copy | Converted from the working draft | Convert the stripped copy and grep the result |
@@ -249,6 +255,7 @@ date earlier than the release it describes.
 ## Validation Checklist
 
 - [ ] PR head is `<ISSUE_BRANCH>`, not a branch you invented
+- [ ] The intake issue has not been renamed since the branch was generated
 - [ ] `blogs/<CATEGORY_DIR>/<SLUG>/` holds the README, every figure and the thumbnail
 - [ ] `images/` placeholder README deleted
 - [ ] Every front-matter author has a page under `blogs/authors/`
